@@ -127,13 +127,6 @@ p { color: var(--grey-700); }
   color: var(--accent);
   margin-bottom: var(--space-sm);
 }
-.eyebrow::before {
-  content: '';
-  width: 28px;
-  height: 1px;
-  background: var(--accent);
-  display: inline-block;
-}
 .section--dark .eyebrow, .section--charcoal .eyebrow, .hero .eyebrow, .page-hero .eyebrow { color: var(--accent-on-dark); }
 
 .pull {
@@ -968,8 +961,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .article-body ul li::before {
   content: '';
   position: absolute;
-  left: 0; top: 0.65em;
-  width: 6px; height: 1px;
+  left: 0.15em; top: 0.62em;
+  width: 5px; height: 5px;
+  border-radius: 50%;
   background: var(--accent);
 }
 .article-body img {
