@@ -1,0 +1,230 @@
+---
+permalink: /podcast.html
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{% if podcast.name %}{{ podcast.name }} — {% endif %}Podcast | Rolf Royer</title>
+<meta name="description" content="{{ podcast.description or 'Le podcast de Rolf Royer, coach de dirigeants et sparring partner : décision, leadership et transformation, entre la France et les États-Unis.' }}">
+<link rel="canonical" href="https://rolfroyer.com/podcast.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png">
+<link rel="apple-touch-icon" href="images/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ podcast.name or 'Podcast' }} | Rolf Royer">
+<meta property="og:description" content="{{ podcast.description or 'Le podcast de Rolf Royer, coach de dirigeants.' }}">
+<meta property="og:url" content="https://rolfroyer.com/podcast.html">
+<meta property="og:image" content="https://rolfroyer.com/images/rolf-royer-og.jpg">
+<meta property="og:locale" content="fr_FR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,480;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+{% set episodes = collections.episodes | newestFirst %}
+{% if podcast.name %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "PodcastSeries",
+  "name": {{ podcast.name | dump | safe }},
+  "url": "https://rolfroyer.com/podcast.html",
+  {% if podcast.description %}"description": {{ podcast.description | dump | safe }},{% endif %}
+  {% if podcast.cover %}"image": "https://rolfroyer.com/{{ podcast.cover | replace(r/^\//, '') }}",{% endif %}
+  {% if podcast.rss %}"webFeed": {{ podcast.rss | dump | safe }},{% endif %}
+  "inLanguage": "fr",
+  "author": { "@type": "Person", "name": "Rolf Royer", "url": "https://rolfroyer.com/" }
+}
+</script>
+{% endif %}
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="index.html" class="brand-mark">      <span class="brand-mark__text">Rolf Royer<small>Sparring partner de dirigeants</small></span>
+    </a>
+    <nav class="nav-primary" aria-label="Navigation principale">
+      <div class="nav-links">
+        <a href="accompagnements.html">Accompagnements</a>
+        <a href="pour-les-dirigeants.html">Pour les dirigeants</a>
+        <a href="methode.html">Méthode</a>
+        <a href="parcours.html">Parcours</a>
+        <a href="cas-clients.html">Cas clients</a>
+        <a href="points-de-vue.html">Points de vue</a>
+        <a href="podcast.html">Podcast</a>
+        <a href="a-propos.html">À propos</a>
+      </div>
+      <a href="contact.html" class="btn btn--primary btn--laiton">Échanger en toute confidentialité</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="Navigation mobile">
+  <ul>
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="accompagnements.html">Accompagnements</a></li>
+    <li><a href="pour-les-dirigeants.html">Pour les dirigeants</a></li>
+    <li><a href="methode.html">Méthode</a></li>
+    <li><a href="parcours.html">Parcours</a></li>
+    <li><a href="cas-clients.html">Cas clients</a></li>
+    <li><a href="points-de-vue.html">Points de vue</a></li>
+    <li><a href="podcast.html">Podcast</a></li>
+    <li><a href="a-propos.html">À propos</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="mobile-nav__footer">
+    <a href="contact.html" class="btn btn--primary btn--on-dark">Échanger en toute confidentialité</a>
+    <a href="mailto:rolf.royer@visconti.partners">rolf.royer@visconti.partners</a>
+    <a href="https://www.linkedin.com/in/rolf-royer/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</nav>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <p class="breadcrumb"><a href="index.html">Accueil</a> / Podcast</p>
+      <p class="eyebrow">{{ podcast.name or "Podcast" }}</p>
+      <h1>{{ pageTitles.podcast | safe }}</h1>
+      {% if podcast.description %}<p class="lede">{{ podcast.description }}</p>{% endif %}
+      {% set platforms = [["Spotify", podcast.spotify], ["Apple Podcasts", podcast.apple], ["YouTube", podcast.youtube], ["Deezer", podcast.deezer], [podcast.otherLabel or "Écouter ailleurs", podcast.other], ["Flux RSS", podcast.rss]] %}
+      {% set hasPlatform = false %}{% for p in platforms %}{% if p[1] %}{% set hasPlatform = true %}{% endif %}{% endfor %}
+      {% if hasPlatform %}
+      <div class="podcast-platforms">
+        <span class="podcast-platforms__label">Écouter sur</span>
+        {% for p in platforms %}{% if p[1] %}<a href="{{ p[1] }}" class="btn btn--ghost" target="_blank" rel="noopener">{{ p[0] }}</a>{% endif %}{% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      {% if episodes.length %}
+        {% set ep = episodes[0] %}
+        <div class="grid grid--5-7 podcast-feature reveal">
+          <div class="podcast-cover">
+            <img src="{{ ep.data.cover or podcast.cover or 'images/rolf-royer-hero.webp' }}" alt="{% if podcast.name %}Pochette du podcast {{ podcast.name }}{% else %}Rolf Royer{% endif %}" loading="lazy">
+          </div>
+          <div>
+            <p class="eyebrow">Dernier épisode</p>
+            <div class="article-card__meta">
+              {% if ep.data.number %}<span>Épisode {{ ep.data.number | pad2 }}</span>{% endif %}
+              <time datetime="{{ ep.date | isoDate }}">{{ ep.date | frDate }}</time>
+              {% if ep.data.duration %}<span>{{ ep.data.duration }}</span>{% endif %}
+            </div>
+            <h2 class="podcast-feature__title">{{ ep.data.title }}</h2>
+            {% if ep.data.description %}<p>{{ ep.data.description }}</p>{% endif %}
+            {% include "podcast-player.njk" %}
+            {% if ep.content | trim %}
+            <details class="podcast-notes">
+              <summary>Notes de l'épisode</summary>
+              <div class="article-body">{{ ep.content | safe }}</div>
+            </details>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if episodes.length > 1 %}
+        <hr class="rule mt-lg" style="margin-bottom:var(--space-lg)">
+        <p class="eyebrow">Tous les épisodes</p>
+        <div class="podcast-list">
+          {% for ep in episodes %}{% if not loop.first %}
+          <article class="podcast-episode reveal">
+            <div class="article-card__meta">
+              {% if ep.data.number %}<span>Épisode {{ ep.data.number | pad2 }}</span>{% endif %}
+              <time datetime="{{ ep.date | isoDate }}">{{ ep.date | frDate }}</time>
+              {% if ep.data.duration %}<span>{{ ep.data.duration }}</span>{% endif %}
+            </div>
+            <h3>{{ ep.data.title }}</h3>
+            {% if ep.data.description %}<p>{{ ep.data.description }}</p>{% endif %}
+            {% include "podcast-player.njk" %}
+          </article>
+          {% endif %}{% endfor %}
+        </div>
+        {% endif %}
+
+      {% else %}
+        <div class="podcast-soon reveal">
+          <p class="eyebrow" style="justify-content:center">Bientôt</p>
+          <h2>Premier épisode {% if podcast.launchDate %}le {{ podcast.launchDate | frDate }}{% else %}très bientôt{% endif %}.</h2>
+          {% if hasPlatform %}<p class="lede mt-sm">Abonnez-vous dès maintenant sur votre plateforme d'écoute pour ne pas le manquer.</p>{% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <div class="reveal">
+        <h2>Réservons un échange confidentiel.</h2>
+        <p class="lede">Trente minutes pour comprendre votre situation et vérifier, ensemble, si cet accompagnement peut vous être utile.</p>
+        <div class="cta-band__actions">
+          <a href="contact.html" class="btn btn--primary btn--on-dark">Échanger en toute confidentialité</a>
+          <a href="points-de-vue.html" class="btn btn--ghost">Lire ses points de vue</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <a href="index.html" class="brand-mark">          <span class="brand-mark__text">Rolf Royer<small>Sparring partner de dirigeants</small></span>
+        </a>
+        <p class="footer-tagline">Accompagnement de dirigeants, membres de COMEX et entrepreneurs en France et aux États-Unis.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="accompagnements.html">Accompagnements</a></li>
+          <li><a href="pour-les-dirigeants.html">Pour les dirigeants</a></li>
+          <li><a href="methode.html">Méthode</a></li>
+          <li><a href="parcours.html">Parcours</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="cas-clients.html">Cas clients</a></li>
+          <li><a href="points-de-vue.html">Points de vue</a></li>
+          <li><a href="podcast.html">Podcast</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:rolf.royer@visconti.partners">rolf.royer@visconti.partners</a></li>
+          <li><a href="https://www.linkedin.com/in/rolf-royer/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="rule">
+    <div class="site-footer__bottom">
+      <p>© <span data-current-year></span> Rolf Royer. Tous droits réservés.</p>
+      <ul>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="confidentialite.html">Confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js?v=20260818" defer></script>
+</body>
+</html>

@@ -82,6 +82,7 @@ permalink: /index.html
         <a href="parcours.html">Parcours</a>
         <a href="cas-clients.html">Cas clients</a>
         <a href="points-de-vue.html">Points de vue</a>
+        <a href="podcast.html">Podcast</a>
         <a href="a-propos.html">À propos</a>
       </div>
       <a href="contact.html" class="btn btn--primary btn--laiton">Échanger en toute confidentialité</a>
@@ -101,6 +102,7 @@ permalink: /index.html
     <li><a href="parcours.html">Parcours</a></li>
     <li><a href="cas-clients.html">Cas clients</a></li>
     <li><a href="points-de-vue.html">Points de vue</a></li>
+    <li><a href="podcast.html">Podcast</a></li>
     <li><a href="a-propos.html">À propos</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
@@ -280,6 +282,31 @@ permalink: /index.html
     </div>
   </section>
 
+  {% set ep = (collections.episodes | newestFirst)[0] %}
+  {% if ep %}
+  <section class="section section--tight podcast-home" id="le-podcast">
+    <div class="container">
+      <div class="grid grid--5-7 podcast-feature reveal">
+        <div class="podcast-cover">
+          <img src="{{ ep.data.cover or podcast.cover or 'images/rolf-royer-hero.webp' }}" alt="{% if podcast.name %}Pochette du podcast {{ podcast.name }}{% else %}Rolf Royer{% endif %}" loading="lazy">
+        </div>
+        <div>
+          <p class="eyebrow">Le podcast{% if podcast.name %} · {{ podcast.name }}{% endif %}</p>
+          <div class="article-card__meta">
+            {% if ep.data.number %}<span>Épisode {{ ep.data.number | pad2 }}</span>{% endif %}
+            <time datetime="{{ ep.date | isoDate }}">{{ ep.date | frDate }}</time>
+            {% if ep.data.duration %}<span>{{ ep.data.duration }}</span>{% endif %}
+          </div>
+          <h2 class="podcast-feature__title">{{ ep.data.title }}</h2>
+          {% if ep.data.description %}<p>{{ ep.data.description }}</p>{% endif %}
+          {% include "podcast-player.njk" %}
+          <p class="mt-sm"><a href="podcast.html" class="text-link">Tous les épisodes →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
   <section class="section section--tight">
     <div class="container">
       <div class="reveal text-center max-w-prose mx-auto">
@@ -328,6 +355,7 @@ permalink: /index.html
         <ul>
           <li><a href="cas-clients.html">Cas clients</a></li>
           <li><a href="points-de-vue.html">Points de vue</a></li>
+          <li><a href="podcast.html">Podcast</a></li>
           <li><a href="a-propos.html">À propos</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="mentions-legales.html">Mentions légales</a></li>

@@ -23,10 +23,50 @@ collections:
           - { label: "Méthode", name: "methode", widget: "string" }
           - { label: "Parcours", name: "parcours", widget: "string" }
           - { label: "Cas clients", name: "casClients", widget: "string" }
+          - { label: "Podcast", name: "podcast", widget: "string" }
           - { label: "À propos", name: "aPropos", widget: "string" }
           - { label: "Contact", name: "contact", widget: "string" }
           - { label: "Mentions légales", name: "mentionsLegales", widget: "string" }
           - { label: "Confidentialité", name: "confidentialite", widget: "string" }
+
+  - name: "episodes"
+    label: "Podcast — épisodes"
+    label_singular: "un épisode"
+    description: "Chaque épisode apparaît sur la page Podcast (le plus récent en haut) et sur la page d'accueil."
+    folder: "episodes"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Titre de l'épisode", name: "title", widget: "string" }
+      - { label: "Numéro de l'épisode", name: "number", widget: "number", value_type: "int", required: false }
+      - { label: "Date de sortie", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "Lien de l'épisode", name: "link", widget: "string", hint: "Collez le lien de l'épisode sur Spotify, Apple Podcasts, YouTube, Deezer ou Acast : le lecteur s'affiche tout seul. Avec Ausha ou un autre hébergeur, collez le code « Intégrer / Embed » qu'il fournit." }
+      - { label: "Durée", name: "duration", widget: "string", required: false, hint: "Ex : 32 min" }
+      - { label: "Résumé", name: "description", widget: "text", hint: "2 à 3 phrases qui donnent envie d'écouter." }
+      - { label: "Image de l'épisode (optionnel)", name: "cover", widget: "image", required: false, hint: "Sans image, la pochette du podcast est utilisée." }
+      - { label: "Notes de l'épisode (optionnel)", name: "body", widget: "markdown", required: false, hint: "Invités, liens cités, chapitres… Affichées dans un bloc dépliable sous le lecteur." }
+
+  - name: "podcast-reglages"
+    label: "Podcast — réglages"
+    files:
+      - name: "podcast"
+        label: "Informations du podcast"
+        file: "_data/podcast.json"
+        fields:
+          - { label: "Nom du podcast", name: "name", widget: "string", required: false }
+          - { label: "Présentation", name: "description", widget: "text", required: false, hint: "1 à 2 phrases, affichées en haut de la page Podcast et utilisées par Google." }
+          - { label: "Pochette (carrée)", name: "cover", widget: "image", required: false }
+          - { label: "Date du premier épisode", name: "launchDate", widget: "datetime", format: "YYYY-MM-DD", required: false, hint: "Affichée tant qu'aucun épisode n'est publié." }
+          - { label: "Lien Spotify", name: "spotify", widget: "string", required: false }
+          - { label: "Lien Apple Podcasts", name: "apple", widget: "string", required: false }
+          - { label: "Lien YouTube", name: "youtube", widget: "string", required: false }
+          - { label: "Lien Deezer", name: "deezer", widget: "string", required: false }
+          - { label: "Autre plateforme — nom", name: "otherLabel", widget: "string", required: false, hint: "Ex : Ausha, Amazon Music…" }
+          - { label: "Autre plateforme — lien", name: "other", widget: "string", required: false }
+          - { label: "Flux RSS", name: "rss", widget: "string", required: false }
 
   - name: "articles"
     label: "Points de vue (articles)"

@@ -1,0 +1,13 @@
+{# Player for one episode. Expects `ep` (a collections.episodes item) in scope. #}
+{% set player = ep.data.link | podcastPlayer %}
+{% if player and player.src and player.video %}
+  <div class="video-embed podcast-video">
+    <iframe src="{{ player.src }}" title="{{ ep.data.title }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+{% elif player and player.src %}
+  <iframe class="podcast-player" src="{{ player.src }}" height="{{ player.height }}" title="{{ ep.data.title }}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+{% elif player and player.link %}
+  <a href="{{ player.link }}" class="btn btn--primary btn--laiton podcast-listen" target="_blank" rel="noopener">Écouter l'épisode
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+{% endif %}
